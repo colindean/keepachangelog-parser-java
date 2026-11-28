@@ -1,38 +1,25 @@
-# https://github.com/woodruffw/zizmor
-name: GitHub Actions Security Analysis
+name: GitHub Actions Security Analysis with zizmor 🌈
 
 on:
   push:
-    branches: ["master", "main"]
-  # TODO: remove this event after verifying that this works
+    branches: ["main", "master"]
   pull_request:
     branches: ["**"]
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   zizmor:
-    name: Zizmor latest via Cargo
     runs-on: ubuntu-latest
     permissions:
       security-events: write
+      contents: read # only needed for private repos
+      actions: read # only needed for private repos
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Setup Rust
-        uses: actions-rust-lang/setup-rust-toolchain@v1
-      - name: Get zizmor
-        run: cargo install zizmor
-      - name: Run zizmor
-        run: zizmor --format sarif . > results.sarif
-      - name: Upload SARIF file
-        uses: github/codeql-action/upload-sarif@v3
-        with:
-          # Path to SARIF file relative to the root of the repository
-          sarif_file: results.sarif
-          # Optional category for the results
-          # Used to differentiate multiple results for one commit
-          category: zizmor
+
+      - name: Run zizmor 🌈
+        uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1

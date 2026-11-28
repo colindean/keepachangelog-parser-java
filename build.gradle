@@ -7,9 +7,12 @@ buildscript {
   }
 }
 
+/*
+// TODO: restore license checking if ever I work on this more
 plugins {
   id "com.github.hierynomus.license"  version "0.16.1"
 }
+*/
 
 ext {
   //semver-git config
@@ -43,6 +46,12 @@ java {
     }
 }
 
+// Sources contain non-ASCII characters, e.g. the en and em dashes in
+// ChangelogExtractor, so don't depend on the platform's default encoding.
+tasks.withType(JavaCompile).configureEach {
+  options.encoding = 'UTF-8'
+}
+
 test {
 	testLogging {
 		events "PASSED", "SKIPPED", "FAILED"
@@ -55,6 +64,7 @@ repositories {
 
 dependencies {
   implementation("com.vladsch.flexmark:flexmark-all:0.64.8")
+  implementation("org.jsoup:jsoup:1.24.1") // Explicit override of flexmark-all 0.64.8 using 1.15.4
   implementation("com.github.zafarkhaja:java-semver:0.10.2")
   testImplementation("junit:junit:4.13.2")
 }
@@ -111,6 +121,8 @@ jar {
   from "LICENSE.md"
 }
 
+/*
+// TODO: restore license checking if ever I work on this more
 license {
   ext.year = Calendar.getInstance().get(Calendar.YEAR)
   ext.copyright = 'Colin Dean'
@@ -118,6 +130,7 @@ license {
   strictCheck true
   skipExistingHeaders true
 }
+*/
 
 /*
 publishing {
