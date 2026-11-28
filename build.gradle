@@ -7,12 +7,13 @@ buildscript {
   }
 }
 
-/*
-// TODO: restore license checking if ever I work on this more
+
 plugins {
-  id "com.github.hierynomus.license"  version "0.16.1"
+  // TODO: restore license checking if ever I work on this more
+  // id "com.github.hierynomus.license"  version "0.16.1"
+  id 'org.jreleaser' version '1.27.0'
 }
-*/
+
 
 ext {
   //semver-git config
@@ -41,6 +42,8 @@ apply plugin: 'java-library'
 apply plugin: 'signing'
 
 java {
+    withJavadocJar()
+    withSourcesJar()
     toolchain {
         languageVersion = JavaLanguageVersion.of(17)
     }
@@ -208,3 +211,23 @@ signing {
   required { project.ext.isReleaseVersion() && signatory != null }
 }
 */
+
+jreleaser {
+  signing {
+    pgp {
+      active = 'ALWAYS'
+      armored = true
+    }
+  }
+  deploy {
+    maven {
+      mavenCentral {
+        sonatype {
+          active = 'RELEASE'
+          url = 'https://central.sonatype.com/api/v1/publisher'
+          stagingRepository('target/staging-deploy')
+        }
+      }
+    }
+  }
+}
