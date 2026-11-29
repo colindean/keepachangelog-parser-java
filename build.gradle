@@ -183,6 +183,9 @@ jreleaser {
     github {
       // jreleaser automatically creates tags that begin with v if a tag doesn't begin with v
       // semver-git needs v-less tags, so we disable jreleaser's tag creation
+      changelog {
+        enabled = false
+      }
       if (githubTag != null) {
         tagName = githubTag
         skipTag = true
