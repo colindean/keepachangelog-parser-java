@@ -15,7 +15,7 @@
  */
 package cx.cad.keepachangelog;
 
-import org.junit.jupiter.api.Assertions;
+import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -32,13 +32,13 @@ public class VersionInBracketsParseTest {
 
     @Test
     public void test_parser_gets_projectName() {
-        Assertions.assertEquals("Changelog", data.getProjectName());
+        assertEquals("Changelog", data.getProjectName());
     }
 
     @Test
     public void test_parser_gets_description() {
-        Assertions.assertTrue(data.getDescription().contains("semver.org"));
-        Assertions.assertTrue(data.getDescription().contains("notable changes"));
+        assertTrue(data.getDescription().contains("semver.org"));
+        assertTrue(data.getDescription().contains("notable changes"));
     }
 
 }

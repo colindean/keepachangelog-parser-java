@@ -15,7 +15,7 @@
  */
 package cx.cad.keepachangelog;
 
-import org.junit.jupiter.api.Assertions;
+import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -37,7 +37,7 @@ public class WeakSemVerParseTest {
 
     @Test
     public void test_parser_gets_all_entries() {
-        Assertions.assertEquals(6, data.getEntries().size());
+        assertEquals(6, data.getEntries().size());
     }
 
     @Test
@@ -45,28 +45,28 @@ public class WeakSemVerParseTest {
         List<String> versions = data.getEntries().stream()
                 .map(ChangelogEntry::getVersion)
                 .collect(Collectors.toList());
-        Assertions.assertEquals(Arrays.asList("Unreleased", "5.11", "5.10", "5.9", "5", "4.3.4"), versions);
+        assertEquals(Arrays.asList("Unreleased", "5.11", "5.10", "5.9", "5", "4.3.4"), versions);
     }
 
     @Test
     public void test_parser_gets_specific_version_without_patch() {
-        Assertions.assertTrue(data.getEntryForVersion("5.10").isPresent());
-        Assertions.assertEquals("5.10", data.getEntryForVersion("5.10").get().getVersion());
-        Assertions.assertFalse(data.getEntryForVersion("5.10.0").isPresent());
+        assertTrue(data.getEntryForVersion("5.10").isPresent());
+        assertEquals("5.10", data.getEntryForVersion("5.10").get().getVersion());
+        assertFalse(data.getEntryForVersion("5.10.0").isPresent());
     }
 
     @Test
     public void test_parser_gets_entry_date_after_en_dash() {
         ChangelogEntry entry = data.getEntryForVersion("5.11").get();
         String date = new SimpleDateFormat(ChangelogEntry.EXPECTED_DATE_FORMAT).format(entry.getDate());
-        Assertions.assertEquals("2023-10-22", date);
+        assertEquals("2023-10-22", date);
     }
 
     @Test
     public void test_parser_gets_section_content() {
         ChangelogEntry entry = data.getEntryForVersion("5").get();
         ChangelogSection section = entry.getSections().first();
-        Assertions.assertEquals("Added", section.getName());
-        Assertions.assertEquals("Major release", section.getItems().get(0));
+        assertEquals("Added", section.getName());
+        assertEquals("Major release", section.getItems().get(0));
     }
 }

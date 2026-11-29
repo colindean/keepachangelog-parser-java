@@ -16,7 +16,7 @@
 package cx.cad.keepachangelog;
 
 
-import org.junit.jupiter.api.Assertions;
+import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -39,25 +39,25 @@ public class YankedParseTest {
 
     @Test
     public void test_parser_gets_projectName() {
-        Assertions.assertEquals("Yanked test", data.getProjectName());
+        assertEquals("Yanked test", data.getProjectName());
     }
     @Test public void test_parser_gets_description() {
-        Assertions.assertTrue(data.getDescription().contains("yanked release"));
+        assertTrue(data.getDescription().contains("yanked release"));
     }
     @Test public void test_parser_gets_entry_date_for_yanked_entry() {
         ChangelogEntry yanked = data.getEntryForVersion("1.1.0").get();
-        Assertions.assertEquals(DATE_2017_JUNE_6, yanked.getDate());
+        assertEquals(DATE_2017_JUNE_6, yanked.getDate());
     }
     @Test public void test_parser_gets_yanked_description() {
         ChangelogEntry yanked = data.getEntryForVersion("1.1.0").get();
-        Assertions.assertTrue(yanked.getDescription().contains("quantum interference"));
+        assertTrue(yanked.getDescription().contains("quantum interference"));
     }
     @Test public void test_parser_gets_yanked_property() {
         data.getEntries().forEach(entry -> {
             if("1.1.0".equals(entry.getVersion())){
-                Assertions.assertTrue(entry.wasYanked(), "A yanked entry was not marked as yanked");
+                assertTrue(entry.wasYanked(), "A yanked entry was not marked as yanked");
             } else {
-                Assertions.assertFalse(entry.wasYanked(), "An unyanked entry was marked as yanked");
+                assertFalse(entry.wasYanked(), "An unyanked entry was marked as yanked");
             }
         });
     }
@@ -66,12 +66,12 @@ public class YankedParseTest {
     public void test_parser_gets_yanked_section_content() {
         ChangelogEntry yanked = data.getEntryForVersion("1.1.0").get();
         ChangelogSection removed = yanked.getSections().stream().findFirst().get();
-        Assertions.assertEquals("Removed", removed.getName());
-        Assertions.assertEquals(1, removed.getItems().size());
+        assertEquals("Removed", removed.getName());
+        assertEquals(1, removed.getItems().size());
     }
     @Test
     public void test_parser_sets_unreleased_property() {
-        Assertions.assertTrue(data.getEntryForVersion("Unreleased").get().isUnreleased());
-        Assertions.assertFalse(data.getEntryForVersion("1.1.0").get().isUnreleased());
+        assertTrue(data.getEntryForVersion("Unreleased").get().isUnreleased());
+        assertFalse(data.getEntryForVersion("1.1.0").get().isUnreleased());
     }
 }

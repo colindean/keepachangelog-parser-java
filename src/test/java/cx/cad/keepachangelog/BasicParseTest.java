@@ -15,7 +15,7 @@
  */
 package cx.cad.keepachangelog;
 
-import org.junit.jupiter.api.Assertions;
+import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -42,39 +42,39 @@ public class BasicParseTest {
 
     @Test
     public void test_parser_gets_projectName() {
-        Assertions.assertEquals("project name", data.getProjectName());
+        assertEquals("project name", data.getProjectName());
     }
 
     @Test
     public void test_parser_gets_description() {
-        Assertions.assertTrue(data.getDescription().contains("semver.org"));
-        Assertions.assertTrue(data.getDescription().contains("notable changes"));
+        assertTrue(data.getDescription().contains("semver.org"));
+        assertTrue(data.getDescription().contains("notable changes"));
     }
 
     @Test
     public void test_parser_gets_entry_date() {
         Iterator<ChangelogEntry> it = data.getEntries().iterator();
-        Assertions.assertTrue(it.hasNext());
-        Assertions.assertEquals(DATE_2017_JUNE_6, it.next().getDate());
+        assertTrue(it.hasNext());
+        assertEquals(DATE_2017_JUNE_6, it.next().getDate());
     }
 
     @Test
     public void test_parser_gets_entry_version() {
         Iterator<ChangelogEntry> it = data.getEntries().iterator();
-        Assertions.assertTrue(it.hasNext());
-        Assertions.assertEquals("1.1.0", it.next().getVersion());
+        assertTrue(it.hasNext());
+        assertEquals("1.1.0", it.next().getVersion());
     }
 
     @Test
     public void test_parser_gets_three_sections_for_1p0p0() {
         ChangelogEntry[] entries = data.getEntries().toArray(new ChangelogEntry[0]);
         ChangelogEntry lastEntry = entries[entries.length - 1];
-        Assertions.assertEquals("1.0.0", lastEntry.getVersion());
-        Assertions.assertEquals(3, lastEntry.getSections().size());
+        assertEquals("1.0.0", lastEntry.getVersion());
+        assertEquals(3, lastEntry.getSections().size());
 
         ChangelogSection[] sections = lastEntry.getSections().toArray(new ChangelogSection[0]);
         List<String> items = sections[1].getItems();
-        Assertions.assertEquals(2, items.size());
+        assertEquals(2, items.size());
     }
 
     @Test
@@ -84,17 +84,17 @@ public class BasicParseTest {
         ChangelogSection[] sections = lastEntry.getSections().toArray(new ChangelogSection[0]);
         List<String> items = sections[1].getItems();
 
-        Assertions.assertTrue(items.get(0).contains("Frobnosticators"));
+        assertTrue(items.get(0).contains("Frobnosticators"));
     }
 
     @Test
     public void test_parser_gets_specific_version() {
-        Assertions.assertEquals("1.1.0", data.getEntryForVersion("1.1.0").get().getVersion());
-        Assertions.assertEquals("1.0.0", data.getEntryForVersion("1.0.0").get().getVersion());
+        assertEquals("1.1.0", data.getEntryForVersion("1.1.0").get().getVersion());
+        assertEquals("1.0.0", data.getEntryForVersion("1.0.0").get().getVersion());
     }
 
     @Test
     public void test_parser_does_not_get_specific_version_when_missing() {
-        Assertions.assertEquals(Optional.empty(), data.getEntryForVersion("9.1.1"));
+        assertEquals(Optional.empty(), data.getEntryForVersion("9.1.1"));
     }
 }
