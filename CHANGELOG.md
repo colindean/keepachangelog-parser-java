@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+## 0.1.7 - 2026-11-29
+
+### Fixed
+
+- dev: Avoid jreleaser creating new tags that are prefixed with v, which semver-git cannot use and breaks when trying
+
+### Changed
+
+- dev: actionlint now in devcontainer
+- dev: devcontainer now monitored by Dependabot
+- dev: Actions separated by category: test and publish
+
+## Removed
+
+- dev: Dropped Travis CI config
+
 ## 0.1.6 - 2026-11-29
 
 ### Added
