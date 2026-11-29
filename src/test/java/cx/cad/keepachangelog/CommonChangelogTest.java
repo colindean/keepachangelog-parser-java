@@ -16,18 +16,24 @@
 package cx.cad.keepachangelog;
 
 import java.util.Iterator;
+import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.TestInstance.Lifecycle;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
+@TestInstance(Lifecycle.PER_CLASS)
 public class CommonChangelogTest {
 
-    static ChangelogParser parser;
-    static ChangelogData data;
+    ChangelogParser parser;
+    ChangelogData data;
 
     @BeforeAll
-    static public void setup() {
+    public void setup() {
         parser = new ChangelogParser();
         data = parser.parse(TestChangelogs.COMMON);
     }
@@ -45,12 +51,13 @@ public class CommonChangelogTest {
         Assertions.assertEquals("9.0.0", it.next().getVersion());
     }
 
-    // @Test
-    // public void test_parser_gets_all_descs() {
-    // Iterator<ChangelogEntry> it = data.getEntries().iterator();
+    @ParameterizedTest
+    @MethodSource("entries")
+    public void test_parser_does_not_produce_empty_descriptions(ChangelogEntry entry) {
+        Assertions.assertTrue(entry.getDescription() == null || !entry.getDescription().isEmpty());
+    }
 
-    // it.forEachRemaining((entry) -> {
-    // Assertions.assertTrue(!entry.getDescription().isEmpty());
-    // });
-    // }
+    Stream<ChangelogEntry> entries() {
+        return data.getEntries().stream();
+    }
 }
