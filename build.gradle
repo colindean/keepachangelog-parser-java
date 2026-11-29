@@ -164,12 +164,11 @@ publishing {
   }
 }
 
-/*
+
 signing {
   sign configurations.archives
   required { project.ext.isReleaseVersion() && signatory != null }
 }
-*/
 
 jreleaser {
   signing {
