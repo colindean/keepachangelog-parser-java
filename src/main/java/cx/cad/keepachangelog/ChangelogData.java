@@ -64,7 +64,7 @@ public class ChangelogData {
      * The entries in the changelog, one for each second-level heading
      * consisting of a version number, a date, and other metadata.
      *
-     * @return an set ordered from newest version to oldest, with unreleased at the beginning if present.
+     * @return a set ordered from newest version to oldest, with unreleased at the beginning if present
      */
     public SortedSet<ChangelogEntry> getEntries() {
         return entries;

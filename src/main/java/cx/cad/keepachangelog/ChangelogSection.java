@@ -71,7 +71,9 @@ public class ChangelogSection implements Comparable<ChangelogSection> {
      * in that list will follow those that are.
      *
      * @param other the other section
-     * @return -1, 0, 1 for ordering in the list
+     * @return a negative integer if this section precedes the other section,
+     * zero if they have the same configured position, or a positive integer if
+     * this section follows the other section
      */
     @Override
     public int compareTo(ChangelogSection other) {

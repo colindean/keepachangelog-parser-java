@@ -122,7 +122,8 @@ public class ChangelogEntry implements Comparable<ChangelogEntry> {
      * other entries in descending order of version number, latest to oldest.
      *
      * @param o the other entry
-     * @return -1 if it's newer, 0 if it's the same, 1 if it's older.
+     * @return a negative integer if this entry is newer, zero if the entries are
+     * equivalent for ordering, or a positive integer if this entry is older
      */
     @Override
     public int compareTo(ChangelogEntry o) {
