@@ -47,7 +47,7 @@ jobs:
         run: |
           ./gradlew jreleaserConfig
           ./gradlew publish
-          ./gradlew jreleaserFullRelease --no-daemon
+          ./gradlew jreleaserRelease --no-daemon
       - name: Upload JReleaser trace log
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
