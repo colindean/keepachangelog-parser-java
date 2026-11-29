@@ -175,6 +175,20 @@ signing {
 }
 
 jreleaser {
+  def githubRef = System.getenv('GITHUB_REF')
+  def githubTag = githubRef?.startsWith('refs/tags/') ?
+    githubRef.substring('refs/tags/'.length()) : null
+
+  release {
+    github {
+      // jreleaser automatically creates tags that begin with v if a tag doesn't begin with v
+      // semver-git needs v-less tags, so we disable jreleaser's tag creation
+      if (githubTag != null) {
+        tagName = githubTag
+        skipTag = true
+      }
+    }
+  }
   signing {
     pgp {
       active = 'ALWAYS'
