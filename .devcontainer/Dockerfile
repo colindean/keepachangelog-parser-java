@@ -1,5 +1,5 @@
 FROM rhysd/actionlint:1.7.12 AS actionlint
-FROM eclipse-temurin:17-jdk
+FROM eclipse-temurin:25-jdk
 
 COPY --from=actionlint /usr/local/bin/actionlint /usr/local/bin/actionlint
 
