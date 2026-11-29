@@ -89,6 +89,5 @@ jobs:
         JRELEASER_GPG_SECRET_KEY: ${{ secrets.PGP_PRIVATE_KEY_ASC }}
       run: |
         ./gradlew jreleaserConfig
-        ./gradlew publish
         ./gradlew jreleaserFullRelease --no-daemon
 
