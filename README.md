@@ -14,9 +14,14 @@ This parser is heavily inspired by [Vandamme](https://github.com/tech-angels/van
 
 ## Use it
 
-To use this in your project, include the dependency:
+To use this in your project, include the dependency.
+
+For what version to use, see the [releases] or look directly at
+[`cx/cad/keepachangelog/changelog-parser` on Maven Central](https://repo1.maven.org/maven2/cx/cad/keepachangelog/changelog-parser/)
 
 ### Gradle
+
+#### From Maven Central
 
 ```groovy
 dependencies {
@@ -24,8 +29,10 @@ dependencies {
 }
 ```
 
-Until this is [re-released onto a normal repository](https://github.com/colindean/keepachangelog-parser-java/issues/8),
-you'll also need to add this in `settings.gradle`:
+#### From the repo
+
+If you want to use this library directly from the repo,
+add this in `settings.gradle` _in addition to the above_ from Maven Central:
 
 ```groovy
 sourceControl {
@@ -37,8 +44,19 @@ sourceControl {
 
 ### Maven
 
-Until this is [re-released onto a normal repository](https://github.com/colindean/keepachangelog-parser-java/issues/8),
-this uses [JitPack](https://jitpack.io/) for packaging.
+#### From Maven Central
+
+```xml
+<dependency>
+    <groupId>cx.cad.keepachangelog</groupId>
+    <artifactId>changelog-parser</artifactId>
+    <version><!--look it up! --></version>
+</dependency>
+```
+
+#### From the repo via Jitpack
+
+Maven can use [JitPack](https://jitpack.io/) for packaging.
 Note that while the dependency coordinates are `com.github.colindean:keepachangelog-parser-java`,
 the import path is `cx.cad.keepachangelog`.
 
@@ -47,7 +65,6 @@ the import path is `cx.cad.keepachangelog`.
     <id>jitpack.io</id>
     <url>https://jitpack.io</url>
 </repository>
-
 <dependency>
     <groupId>com.github.colindean</groupId>
     <artifactId>keepachangelog-parser-java</artifactId>
