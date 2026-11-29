@@ -12,8 +12,8 @@ However, it does not _validate_ that a changelog is compliant with [Common Chang
 [![Javadocs](https://javadoc.io/badge/cx.cad.keepachangelog/changelog-parser.svg)](https://javadoc.io/doc/cx.cad.keepachangelog/changelog-parser)
 
 ![Maven Central Last Update](https://img.shields.io/maven-central/last-update/cx.cad.keepachangelog/changelog-parser?label=maven%20central%20last%20updated)
-[![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/colindean/keepachangelog-parser-java/gradle.yml?branch=main&logo=github&label=main%20build)
-](https://github.com/colindean/keepachangelog-parser-java/actions/workflows/gradle.yml)
+[![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/colindean/keepachangelog-parser-java/test.yml?branch=main&logo=github&label=main%20build)
+](https://github.com/colindean/keepachangelog-parser-java/actions/workflows/test.yml)
 
 [![GitHub License](https://img.shields.io/github/license/colindean/keepachangelog-parser-java)](LICENSE.md)
 [![GitHub Sponsors](https://img.shields.io/github/sponsors/colindean)](https://github.com/sponsors/colindean)
