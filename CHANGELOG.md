@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+## 0.1.5 - 2026-11-28
+
+Basically a retag of 0.1.4 while working through semver-git limitations, requiring annotated tags, apparently.
+
+### Added
+
+- Release instructions in CONTRIBUTING.md - semver-git requires annotated tags, which GitHub does not create when creating Releases.
+
 ## 0.1.4 - 2026-11-28
 
 ### Added
