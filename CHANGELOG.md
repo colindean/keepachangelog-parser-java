@@ -7,37 +7,44 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+## 0.1.4 - 2026-11-28
+
 ### Added
 
-* Versions without a minor or patch number, such as `5.11` or `5`, are accepted and returned as written.
+- Versions without a minor or patch number, such as `5.11` or `5`, are accepted and returned as written.
+- dev: CI is now GitHub Actions (was Travis in 2017!), and using Dependabot with many, many updates
 
 ### Changed
 
-* Include more details about failures when parsing versions with dates.
+- Include more details about failures when parsing versions with dates.
+- dev: Add jsoup dependency for flexmark override
+- dev: Using zizmor for GitHub Actions security
 
 ### Removed
 
-* Internal packages are no longer included in documentation.
+- Internal packages are no longer included in documentation.
+- dev: Disable license checking in build.gradle to avoid sec vuln reports in transitive deps
+- Java 17 now earliest supported
 
 ### Fixed
 
-* Changelog files are read as UTF-8 regardless of the platform's default encoding, so en and em dashes between the version and date work on Windows.
+- Changelog files are read as UTF-8 regardless of the platform's default encoding, so en and em dashes between the version and date work on Windows.
 
 ## 0.1.3 - 2017-06-08
 
 ### Added
 
-* Documentation should be available at [Javadoc.io](https://javadoc.io/doc/cx.cad.keepachangelog/changelog-parser)
+- Documentation should be available at [Javadoc.io](https://javadoc.io/doc/cx.cad.keepachangelog/changelog-parser)
 
 ### Changed
 
-* Signed releases now deployed to Maven Central ([search](https://oss.sonatype.org/#nexus-search;quick~changelog-parser))
+- Signed releases now deployed to Maven Central ([search](https://oss.sonatype.org/#nexus-search;quick~changelog-parser))
 
 ## 0.1.2 - 2017-06-08
 
 ### Added
 
-* Signed releases
+- Signed releases
 
 ## 0.1.1 - 2017-06-06
 
@@ -50,26 +57,25 @@ This release was yanked because of a deployment problem.
 
 ### Added
 
-* Support for "Unreleased" entries
-* Support for "[YANKED]" entries
-* License file is now in shipped Jar
-* Set some Jar manifest attributes
-* Significantly more tests to support new features, cleaned up tests for easier
+- Support for "Unreleased" entries
+- Support for "[YANKED]" entries
+- License file is now in shipped Jar
+- Set some Jar manifest attributes
+- Significantly more tests to support new features, cleaned up tests for easier
   management of code.
-* Documentation
+- Documentation
 
 ### Changed
 
-* Moved extraction to an internal package
+- Moved extraction to an internal package
 
 ## 0.0.5 - 2017-06-05
 
 ### Added
 
-* Initial usable release.
-* Parsing any CHANGELOG.md conforming strictly to the standard but omits an
+- Initial usable release.
+- Parsing any CHANGELOG.md conforming strictly to the standard but omits an
   `Unreleased` entry and does not use the `Yanked` tag should work.
-
 
 <!-- TEMPLATE
 
