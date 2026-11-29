@@ -17,19 +17,16 @@ package cx.cad.keepachangelog;
 
 import java.util.Iterator;
 
-import org.junit.Assert;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
-@RunWith(JUnit4.class)
 public class CommonChangelogTest {
 
     static ChangelogParser parser;
     static ChangelogData data;
 
-    @BeforeClass
+    @BeforeAll
     static public void setup() {
         parser = new ChangelogParser();
         data = parser.parse(TestChangelogs.COMMON);
@@ -37,15 +34,15 @@ public class CommonChangelogTest {
 
     @Test
     public void test_parses_common_changelog() {
-        Assert.assertEquals("Changelog", data.getProjectName());
+        Assertions.assertEquals("Changelog", data.getProjectName());
     }
 
     @Test
     public void test_parser_gets_entry_version() {
         Iterator<ChangelogEntry> it = data.getEntries().iterator();
-        Assert.assertTrue(it.hasNext());
-        Assert.assertEquals("10.0.0", it.next().getVersion());
-        Assert.assertEquals("9.0.0", it.next().getVersion());
+        Assertions.assertTrue(it.hasNext());
+        Assertions.assertEquals("10.0.0", it.next().getVersion());
+        Assertions.assertEquals("9.0.0", it.next().getVersion());
     }
 
     // @Test
@@ -53,7 +50,7 @@ public class CommonChangelogTest {
     // Iterator<ChangelogEntry> it = data.getEntries().iterator();
 
     // it.forEachRemaining((entry) -> {
-    // Assert.assertTrue(!entry.getDescription().isEmpty());
+    // Assertions.assertTrue(!entry.getDescription().isEmpty());
     // });
     // }
 }

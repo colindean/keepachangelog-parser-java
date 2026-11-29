@@ -15,27 +15,26 @@
  */
 package cx.cad.keepachangelog;
 
-
-import org.junit.Assert;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 
-@RunWith(JUnit4.class)
 public class BasicParseTest {
 
-    private static final Date DATE_2017_JUNE_6 = new Date(2017 - 1900, 5, 6); //XXX this is so bad
+    private static final Date DATE_2017_JUNE_6 = Date.from(
+            java.time.LocalDate.of(2017, 6, 6)
+                    .atStartOfDay(java.time.ZoneId.systemDefault())
+                    .toInstant());
 
     static ChangelogParser parser;
     static ChangelogData data;
 
-    @BeforeClass
+    @BeforeAll
     static public void setup() {
         parser = new ChangelogParser();
         data = parser.parse(TestChangelogs.BASIC);
@@ -43,49 +42,59 @@ public class BasicParseTest {
 
     @Test
     public void test_parser_gets_projectName() {
-        Assert.assertEquals("project name", data.getProjectName());
+        Assertions.assertEquals("project name", data.getProjectName());
     }
-    @Test public void test_parser_gets_description() {
-        Assert.assertTrue(data.getDescription().contains("semver.org"));
-        Assert.assertTrue(data.getDescription().contains("notable changes"));
+
+    @Test
+    public void test_parser_gets_description() {
+        Assertions.assertTrue(data.getDescription().contains("semver.org"));
+        Assertions.assertTrue(data.getDescription().contains("notable changes"));
     }
-    @Test public void test_parser_gets_entry_date() {
+
+    @Test
+    public void test_parser_gets_entry_date() {
         Iterator<ChangelogEntry> it = data.getEntries().iterator();
-        Assert.assertTrue(it.hasNext());
-        Assert.assertEquals(DATE_2017_JUNE_6, it.next().getDate());
+        Assertions.assertTrue(it.hasNext());
+        Assertions.assertEquals(DATE_2017_JUNE_6, it.next().getDate());
     }
-    @Test public void test_parser_gets_entry_version() {
+
+    @Test
+    public void test_parser_gets_entry_version() {
         Iterator<ChangelogEntry> it = data.getEntries().iterator();
-        Assert.assertTrue(it.hasNext());
-        Assert.assertEquals("1.1.0", it.next().getVersion());
+        Assertions.assertTrue(it.hasNext());
+        Assertions.assertEquals("1.1.0", it.next().getVersion());
     }
-    @Test public void test_parser_gets_three_sections_for_1p0p0() {
+
+    @Test
+    public void test_parser_gets_three_sections_for_1p0p0() {
         ChangelogEntry[] entries = data.getEntries().toArray(new ChangelogEntry[0]);
-        ChangelogEntry lastEntry = entries[entries.length-1];
-        Assert.assertEquals("1.0.0", lastEntry.getVersion());
-        Assert.assertEquals(3, lastEntry.getSections().size());
+        ChangelogEntry lastEntry = entries[entries.length - 1];
+        Assertions.assertEquals("1.0.0", lastEntry.getVersion());
+        Assertions.assertEquals(3, lastEntry.getSections().size());
 
         ChangelogSection[] sections = lastEntry.getSections().toArray(new ChangelogSection[0]);
         List<String> items = sections[1].getItems();
-        Assert.assertEquals(2, items.size());
+        Assertions.assertEquals(2, items.size());
     }
 
     @Test
     public void test_parser_gets_changed_content() {
         ChangelogEntry[] entries = data.getEntries().toArray(new ChangelogEntry[0]);
-        ChangelogEntry lastEntry = entries[entries.length-1];
+        ChangelogEntry lastEntry = entries[entries.length - 1];
         ChangelogSection[] sections = lastEntry.getSections().toArray(new ChangelogSection[0]);
         List<String> items = sections[1].getItems();
 
-        Assert.assertTrue(items.get(0).contains("Frobnosticators"));
+        Assertions.assertTrue(items.get(0).contains("Frobnosticators"));
     }
+
     @Test
     public void test_parser_gets_specific_version() {
-        Assert.assertEquals("1.1.0", data.getEntryForVersion("1.1.0").get().getVersion());
-        Assert.assertEquals("1.0.0", data.getEntryForVersion("1.0.0").get().getVersion());
+        Assertions.assertEquals("1.1.0", data.getEntryForVersion("1.1.0").get().getVersion());
+        Assertions.assertEquals("1.0.0", data.getEntryForVersion("1.0.0").get().getVersion());
     }
+
     @Test
     public void test_parser_does_not_get_specific_version_when_missing() {
-        Assert.assertEquals(Optional.empty(), data.getEntryForVersion("9.1.1"));
+        Assertions.assertEquals(Optional.empty(), data.getEntryForVersion("9.1.1"));
     }
 }

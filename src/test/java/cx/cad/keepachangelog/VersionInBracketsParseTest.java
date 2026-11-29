@@ -15,19 +15,16 @@
  */
 package cx.cad.keepachangelog;
 
-import org.junit.Assert;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
-@RunWith(JUnit4.class)
 public class VersionInBracketsParseTest {
 
     static ChangelogParser parser;
     static ChangelogData data;
 
-    @BeforeClass
+    @BeforeAll
     static public void setup() {
         parser = new ChangelogParser();
         data = parser.parse(TestChangelogs.VERSIONS_IN_BRACKETS);
@@ -35,13 +32,13 @@ public class VersionInBracketsParseTest {
 
     @Test
     public void test_parser_gets_projectName() {
-        Assert.assertEquals("Changelog", data.getProjectName());
+        Assertions.assertEquals("Changelog", data.getProjectName());
     }
 
     @Test
     public void test_parser_gets_description() {
-        Assert.assertTrue(data.getDescription().contains("semver.org"));
-        Assert.assertTrue(data.getDescription().contains("notable changes"));
+        Assertions.assertTrue(data.getDescription().contains("semver.org"));
+        Assertions.assertTrue(data.getDescription().contains("notable changes"));
     }
 
 }
