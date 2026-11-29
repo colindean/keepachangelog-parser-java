@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+## 0.1.6 - 2026-11-29
+
+### Added
+
+- Confirmed compatibility with Common Changelog (but does not require its strictures)
+
+### Changed
+
+- dev: Migrated to JUnit 6
+
 ## 0.1.5 - 2026-11-28
 
 Basically a retag of 0.1.4 while working through semver-git limitations, requiring annotated tags, apparently.
