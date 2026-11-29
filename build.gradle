@@ -12,6 +12,7 @@ plugins {
   // TODO: restore license checking if ever I work on this more
   // id "com.github.hierynomus.license"  version "0.16.1"
   id 'org.jreleaser' version '1.27.0'
+  id 'maven-publish'
 }
 
 
@@ -38,15 +39,15 @@ group 'cx.cad.keepachangelog'
 apply plugin: 'java'
 apply plugin: 'java-library'
 //apply plugin: 'maven'
-//apply plugin: 'maven-publish'
+apply plugin: 'maven-publish'
 apply plugin: 'signing'
 
 java {
-    withJavadocJar()
-    withSourcesJar()
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
-    }
+  withJavadocJar()
+  withSourcesJar()
+  toolchain {
+      languageVersion = JavaLanguageVersion.of(17)
+  }
 }
 
 // Sources contain non-ASCII characters, e.g. the en and em dashes in
@@ -135,77 +136,35 @@ license {
 }
 */
 
-/*
+
 publishing {
+  repositories {
+    maven {
+      name = 'staging'
+      url = layout.buildDirectory.dir('staging-deploy').get().asFile.toURI()
+    }
+  }
   publications {
-    Bintray(MavenPublication) {
+    changelogParser(MavenPublication) {
       from components.java
-      artifact sourcesJar
-      artifact javadocJar
-      groupId 'cx.cad.keepachangelog'
-      artifactId 'changelog-parser'
-      version project.version
+
+      groupId = 'cx.cad.keepachangelog'
+      artifactId = 'changelog-parser'
+      version = project.version
+
       pom.withXml {
         def root = asNode()
-        root.appendNode('description', 'A parser for keepachangelog Markdown-formatted changelogs')
+        root.appendNode('description',
+          'A parser for keepachangelog Markdown-formatted changelogs')
         root.appendNode('name', project.ext.projectName)
         root.appendNode('url', project.ext.githubUrl)
         root.children().last() + pomConfig
       }
-
-      if (signing.required) {
-        // Sign the pom.xml.
-        pom.withXml {
-          writeTo(project.ext.signableTempPomFile)
-          def pomAscFile = signing.sign(project.ext.signableTempPomFile).signatureFiles[0]
-          artifact(pomAscFile) {
-            classifier = null
-            extension = 'pom.asc'
-          }
-          project.ext.signableTempPomFile.delete()
-        }
-
-        // Sign the artifacts.
-        project.tasks.signArchives.signatureFiles.each {
-          artifact(it) {
-            def matcher = it.file =~ /-(sources|javadoc)\.jar\.asc$/
-            if (matcher.find()) {
-              classifier = matcher.group(1)
-            } else {
-              classifier = null
-            }
-            extension = 'jar.asc'
-          }
-        }
-      }
     }
   }
 }
 
-bintray {
-  user = System.getenv('BINTRAY_USER')
-  key = System.getenv('BINTRAY_KEY')
-  publications = ['Bintray']
-  pkg {
-    repo = 'cx.cad.keepachangelog'
-    name = 'changelog-parser'
-    desc = 'A parser for keepachangelog Markdown-formatted changelogs'
-    licenses = ['Apache-2.0']
-    websiteUrl = project.ext.githubUrl
-    issueTrackerUrl = "${project.ext.githubUrl}/issues"
-    vcsUrl = "${project.ext.githubUrl}.git"
-    githubRepo = project.ext.githubProject
-    githubReleaseNotesFile = 'README.md'
-    version {
-      name = project.version
-      desc = "keepachangelog parser for Java ${project.version}"
-      released  = new Date()
-      vcsTag = project.version
-    }
-    publish = true
-  }
-}
-
+/*
 signing {
   sign configurations.archives
   required { project.ext.isReleaseVersion() && signatory != null }
@@ -225,7 +184,8 @@ jreleaser {
         sonatype {
           active = 'RELEASE'
           url = 'https://central.sonatype.com/api/v1/publisher'
-          stagingRepository('target/staging-deploy')
+          stagingRepository('build/staging-deploy')
+          applyMavenCentralRules = true
         }
       }
 
@@ -237,7 +197,8 @@ jreleaser {
           snapshotSupported = true
           closeRepository = true
           releaseRepository = true
-          stagingRepository('target/staging-deploy')
+          stagingRepository('build/staging-deploy')
+          applyMavenCentralRules = true
         }
       }
     }
