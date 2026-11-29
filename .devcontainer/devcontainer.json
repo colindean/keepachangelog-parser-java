@@ -6,12 +6,10 @@
   "updateRemoteUserUID": false,
   "remoteUser": "vscode",
   "postCreateCommand": "prek install --prepare-hooks",
-  "postStartCommand": "git config --global --add safe.directory /workspaces",
+  "postStartCommand": "git config --global --add safe.directory /workspaces/${localWorkspaceFolderBasename}",
   "customizations": {
     "vscode": {
       "extensions": [
-        "dbaeumer.vscode-eslint",
-        "esbenp.prettier-vscode",
         "redhat.java",
         "vscjava.vscode-java-debug",
         "vscjava.vscode-java-test",
