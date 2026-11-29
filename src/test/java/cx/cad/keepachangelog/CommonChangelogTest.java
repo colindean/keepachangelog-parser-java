@@ -20,10 +20,12 @@ import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Named;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.TestInstance.Lifecycle;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 @TestInstance(Lifecycle.PER_CLASS)
@@ -51,13 +53,14 @@ public class CommonChangelogTest {
         Assertions.assertEquals("9.0.0", it.next().getVersion());
     }
 
-    @ParameterizedTest
+    @ParameterizedTest(name = "{index}: {0}")
     @MethodSource("entries")
     public void test_parser_does_not_produce_empty_descriptions(ChangelogEntry entry) {
         Assertions.assertTrue(entry.getDescription() == null || !entry.getDescription().isEmpty());
     }
 
-    Stream<ChangelogEntry> entries() {
-        return data.getEntries().stream();
+    Stream<Arguments> entries() {
+        return data.getEntries().stream()
+                .map(entry -> Arguments.arguments(Named.named(entry.getVersion(), entry)));
     }
 }
