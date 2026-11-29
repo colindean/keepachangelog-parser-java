@@ -59,6 +59,20 @@ public class CommonChangelogTest {
         Assertions.assertTrue(entry.getDescription() == null || !entry.getDescription().isEmpty());
     }
 
+    @ParameterizedTest(name = "{index}: {0}")
+    @MethodSource("entries")
+    public void test_entries_have_sections_except_0_8_0(ChangelogEntry entry) {
+        if (!"0.8.0".equals(entry.getVersion())) {
+            Assertions.assertFalse(entry.getSections().isEmpty());
+        }
+    }
+
+    @Test
+    public void test_entry_0_8_0_has_no_sections() {
+        ChangelogEntry entry = data.getEntryForVersion("0.8.0").orElseThrow();
+        Assertions.assertTrue(entry.getSections().isEmpty());
+    }
+
     Stream<Arguments> entries() {
         return data.getEntries().stream()
                 .map(entry -> Arguments.arguments(Named.named(entry.getVersion(), entry)));

@@ -2,6 +2,9 @@
 
 This library implements a simple parser for [keepachangelog](https://keepachangelog.com)-formatted `CHANGELOG.md` files. Changelogs tracked in this human-readable format become machine-parseable and thus much more usable for fun things like analysis and involving the changelog in the release build process.
 
+This can also parse [Common Changelog](https://common-changelog.org), which is a stricter subset of the keepachangelog format.
+However, it does not _validate_ that a changelog is compliant with [Common Changelog's restrictions](https://common-changelog.org/#62-how-is-this-different-from-keep-a-changelog).
+
 [![Javadocs](https://javadoc.io/badge/cx.cad.keepachangelog/changelog-parser.svg)](https://javadoc.io/doc/cx.cad.keepachangelog/changelog-parser)
 [![Main branch build status badge](https://github.com/colindean/keepachangelog-parser-java/actions/workflows/gradle.yml/badge.svg?event=push)](https://github.com/colindean/keepachangelog-parser-java/actions/workflows/gradle.yml)
 
