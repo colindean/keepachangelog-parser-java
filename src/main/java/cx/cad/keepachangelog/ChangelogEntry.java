@@ -149,6 +149,11 @@ public class ChangelogEntry implements Comparable<ChangelogEntry> {
         private boolean isUnreleased;
         private boolean wasYanked;
 
+        /**
+         * The format used to parse dates. {@link DateFormat} is not
+         * thread-safe, so dates are parsed with a copy of it rather than with
+         * this instance.
+         */
         public static DateFormat dateFormat = new SimpleDateFormat(EXPECTED_DATE_FORMAT);
 
         public Builder() {}
@@ -173,7 +178,7 @@ public class ChangelogEntry implements Comparable<ChangelogEntry> {
         }
         public Builder date(String date) throws ParseException {
             if(date != null) {
-                this.date = dateFormat.parse(date);
+                this.date = ((DateFormat) dateFormat.clone()).parse(date);
             }
             return this;
         }

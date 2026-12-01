@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Fixed
+
+- Parsing on several threads at once no longer fails with a `NumberFormatException` or returns wrong dates. Dates were parsed with one shared `SimpleDateFormat`, which is not thread-safe.
+
 ## 0.1.7 - 2026-11-29
 
 ### Fixed
