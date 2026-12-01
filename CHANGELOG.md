@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ### Fixed
 
 - Parsing on several threads at once no longer fails with a `NumberFormatException` or returns wrong dates. Dates were parsed with one shared `SimpleDateFormat`, which is not thread-safe.
+- A section without a bulleted list, such as one written as prose, no longer takes the list of the next section or entry, and no longer fails with a `NullPointerException` in the last entry.
+- Numbered lists are read as a section's items, like bulleted lists.
 
 ## 0.1.7 - 2026-11-29
 
