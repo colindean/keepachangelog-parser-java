@@ -19,6 +19,11 @@ jobs:
         working-directory: comparison
         run: make install-system-deps
 
+      - name: Configure Gradle to use Maven Central mirror
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cp .github/gradle/maven_central_mirror.gradle ~/.gradle/init.d/
+
       - name: Run comparisons
         working-directory: comparison
         run: make all
