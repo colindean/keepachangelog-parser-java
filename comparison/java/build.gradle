@@ -1,0 +1,16 @@
+plugins {
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'cx.cad.keepachangelog:changelog-parser:0.1.7'
+    implementation 'com.google.code.gson:gson:2.13.2'
+}
+
+application {
+    mainClass = 'Comparison'
+}
