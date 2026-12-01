@@ -1,0 +1,37 @@
+name: Compare changelog parsers
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comparison:
+    name: Run parser comparison
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install system dependencies
+        working-directory: comparison
+        run: make install-system-deps
+
+      - name: Configure Gradle to use Maven Central mirror
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cp .github/gradle/maven_central_mirror.gradle ~/.gradle/init.d/
+
+      - name: Run comparisons
+        working-directory: comparison
+        run: make all
+
+      - name: Upload comparison output
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: comparison-output
+          path: comparison/output/
+          if-no-files-found: warn

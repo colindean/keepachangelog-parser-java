@@ -19,7 +19,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - dev: devcontainer now monitored by Dependabot
 - dev: Actions separated by category: test and publish
 
-## Removed
+### Removed
 
 - dev: Dropped Travis CI config
 

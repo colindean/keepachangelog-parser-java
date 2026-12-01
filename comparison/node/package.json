@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@osteele/changelog-parser": "^1.0.0"
+  }
+}
