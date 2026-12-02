@@ -1,4 +1,4 @@
-FROM ghcr.io/j178/prek:0.5.12 AS prek
+FROM ghcr.io/j178/prek:0.6.0 AS prek
 FROM rhysd/actionlint:1.7.12 AS actionlint
 FROM eclipse-temurin:17-jdk
 
