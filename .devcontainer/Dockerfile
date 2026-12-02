@@ -1,6 +1,6 @@
 FROM ghcr.io/j178/prek:0.5.12 AS prek
 FROM rhysd/actionlint:1.7.12 AS actionlint
-FROM eclipse-temurin:17-jdk
+FROM eclipse-temurin:24-jdk
 
 COPY --from=prek /prek /usr/local/bin/prek
 COPY --from=actionlint /usr/local/bin/actionlint /usr/local/bin/actionlint
