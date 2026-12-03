@@ -29,6 +29,7 @@ public class TestChangelogs {
     public static final String VERSIONS_IN_BRACKETS = readTestFile("CHANGELOG-versionsInBrackets.md");
     public static final String WEAK_SEMVER = readTestFile("CHANGELOG-weakSemVer.md");
     public static final String COMMON = readTestFile("CHANGELOG-common.md");
+    public static final String SECTIONS_WITHOUT_LISTS = readTestFile("CHANGELOG-sectionsWithoutLists.md");
 
     private static String readTestFile(String testFileName) {
         String filename = listToPath(Arrays.asList(RESOURCES_DIRECTORY, testFileName));

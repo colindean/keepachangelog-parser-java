@@ -134,17 +134,19 @@ public class ChangelogExtractor {
             } else if (isHeading3(next)) {
                 Heading sectionHeading = (Heading) next;
                 String name = sectionHeading.getText().unescape();
-                BulletList list = (BulletList) sectionHeading.getNextAny(BulletList.class);
+                ListBlock list = findSectionList(sectionHeading);
                 ArrayList<String> items = new ArrayList<>(5);
-                list.getChildren().forEach(item -> {
-                    BulletListItem blItem = (BulletListItem) item;
-                    // XXX https://github.com/vsch/flexmark-java/issues/112
-                    // Paragraph paragraph = (Paragraph) blItem.getChildOfType(Paragraph.class);
-                    // Text bulletText = (Text) paragraph.getChildOfType(Text.class);
-                    Paragraph paragraph = (Paragraph) blItem.getFirstChildAny(Paragraph.class);
-                    Text bulletText = (Text) paragraph.getFirstChildAny(Text.class);
-                    items.add(bulletText.getChars().unescape());
-                });
+                if (list != null) {
+                    list.getChildren().forEach(item -> {
+                        ListItem listItem = (ListItem) item;
+                        // XXX https://github.com/vsch/flexmark-java/issues/112
+                        // Paragraph paragraph = (Paragraph) listItem.getChildOfType(Paragraph.class);
+                        // Text bulletText = (Text) paragraph.getChildOfType(Text.class);
+                        Paragraph paragraph = (Paragraph) listItem.getFirstChildAny(Paragraph.class);
+                        Text bulletText = (Text) paragraph.getFirstChildAny(Text.class);
+                        items.add(bulletText.getChars().unescape());
+                    });
+                }
                 builder.addSection(new ChangelogSection(name, items));
                 next = next.getNext();
             } else {
@@ -153,6 +155,24 @@ public class ChangelogExtractor {
         }
 
         return builder.description(description).build();
+    }
+
+    /**
+     * Finds the bulleted or numbered list of changes in a section. The search
+     * stops at the next section or entry heading, so a section without a list
+     * doesn't take the list of the section after it.
+     *
+     * @return the list or null if the section has none
+     */
+    private ListBlock findSectionList(Heading sectionHeading) {
+        Node next = sectionHeading.getNext();
+        while (next != null && !isHeadingLevelAtMost(next, 3)) {
+            if (next instanceof ListBlock) {
+                return (ListBlock) next;
+            }
+            next = next.getNext();
+        }
+        return null;
     }
 
     private String[] extractVersionAndDateFromHeadingText(String text) {
@@ -170,6 +190,10 @@ public class ChangelogExtractor {
 
     private boolean isHeadingLevel(Node node, int level) {
         return node.isOrDescendantOfType(Heading.class) && ((Heading) node).getLevel() == level;
+    }
+
+    private boolean isHeadingLevelAtMost(Node node, int level) {
+        return node instanceof Heading && ((Heading) node).getLevel() <= level;
     }
 
     private boolean isAParagraph(Node node) {
