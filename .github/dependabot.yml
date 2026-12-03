@@ -8,7 +8,7 @@ updates:
       default-days: 7
     ignore:
       # manually updated
-      # always oldest "modern" JDK based on https://endoflife.date/eclipse-temurin 
+      # always oldest "modern" JDK based on https://endoflife.date/eclipse-temurin
       - dependency-name: "eclipse-temurin"
   - package-ecosystem: gradle
     directory: "/"
