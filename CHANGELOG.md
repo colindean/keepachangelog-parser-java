@@ -7,11 +7,17 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+## 0.1.8 - 2026-12-03
+
 ### Fixed
 
 - Parsing on several threads at once no longer fails with a `NumberFormatException` or returns wrong dates. Dates were parsed with one shared `SimpleDateFormat`, which is not thread-safe.
 - A section without a bulleted list, such as one written as prose, no longer takes the list of the next section or entry, and no longer fails with a `NullPointerException` in the last entry.
 - Numbered lists are read as a section's items, like bulleted lists.
+
+### Added
+
+- A rudimentary comparison suite that runs in a GitHub Action manual workflow (or local) that uses a bunch of tools in other ecosystems to extract changelog data. It's largely intended to compare APIs and the _simplest_ JSON output from each. It _could_ be the start of a JSON schema for representing keepachangelog data when parsed.
 
 ## 0.1.7 - 2026-11-29
 
