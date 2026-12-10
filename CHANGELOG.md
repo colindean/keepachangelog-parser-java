@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Changed
+
+- dev: The changelog generated for the concurrent parsing test is now built by a reusable test helper, `SyntheticChangelog`.
+
 ## 0.1.8 - 2026-12-03
 
 ### Fixed
