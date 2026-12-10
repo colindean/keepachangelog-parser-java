@@ -18,11 +18,8 @@ package cx.cad.keepachangelog;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
-import java.time.LocalDate;
-import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Callable;
@@ -39,16 +36,9 @@ public class ConcurrentParseTest {
 
     @Test
     public void test_parsers_on_many_threads_get_the_same_dates() throws Exception {
-        Map<String, Date> expectedDates = new HashMap<>();
-        StringBuilder markdown = new StringBuilder("# project name\n\n");
-        LocalDate date = LocalDate.of(2010, 1, 1);
-        for (int i = 0; i < ENTRIES; i++) {
-            String version = String.format("1.%d.0", i);
-            markdown.append(String.format("## %s - %s\n\n### Added\n\n- Thing %d\n\n", version, date, i));
-            expectedDates.put(version, Date.from(date.atStartOfDay(ZoneId.systemDefault()).toInstant()));
-            date = date.plusDays(97);
-        }
-        String text = markdown.toString();
+        SyntheticChangelog changelog = SyntheticChangelog.withEntries(ENTRIES);
+        Map<String, Date> expectedDates = changelog.getExpectedDates();
+        String text = changelog.getMarkdown();
 
         CountDownLatch start = new CountDownLatch(1);
         Callable<List<String>> parseRepeatedly = () -> {
