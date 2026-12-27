@@ -141,10 +141,10 @@ public class ChangelogExtractor {
                         ListItem listItem = (ListItem) item;
                         // XXX https://github.com/vsch/flexmark-java/issues/112
                         // Paragraph paragraph = (Paragraph) listItem.getChildOfType(Paragraph.class);
-                        // Text bulletText = (Text) paragraph.getChildOfType(Text.class);
                         Paragraph paragraph = (Paragraph) listItem.getFirstChildAny(Paragraph.class);
-                        Text bulletText = (Text) paragraph.getFirstChildAny(Text.class);
-                        items.add(bulletText.getChars().unescape());
+                        if (paragraph != null) {
+                            items.add(paragraph.getContentChars().unescape().trim());
+                        }
                     });
                 }
                 builder.addSection(new ChangelogSection(name, items));

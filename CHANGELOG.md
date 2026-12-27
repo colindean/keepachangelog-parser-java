@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - dev: The changelog generated for the concurrent parsing test is now built by a reusable test helper, `SyntheticChangelog`.
 
+### Fixed
+
+- Items are no longer cut off at the first inline code, link, emphasis or line break. An item keeps its Markdown, like a description does.
+- An empty item, or one that is only inline code or a link, no longer fails with a `NullPointerException`. Items without a paragraph, such as empty ones, are skipped.
+
 ## 0.1.8 - 2026-12-03
 
 ### Fixed
