@@ -68,15 +68,16 @@ public class ChangelogSection implements Comparable<ChangelogSection> {
     /**
      * Compares two sections. Sections are most likely ordered by the
      * recommended name order provided in the constructor docs. Any section not
-     * in that list will follow those that are.
+     * in that list will follow those that are, in alphabetical order.
      *
      * @param other the other section
      * @return a negative integer if this section precedes the other section,
-     * zero if they have the same configured position, or a positive integer if
-     * this section follows the other section
+     * zero if they have the same name, or a positive integer if this section
+     * follows the other section
      */
     @Override
     public int compareTo(ChangelogSection other) {
-        return nameOrder().compareTo(other.nameOrder());
+        int byPosition = nameOrder().compareTo(other.nameOrder());
+        return byPosition != 0 ? byPosition : getName().compareTo(other.getName());
     }
 }
