@@ -152,7 +152,6 @@ public class ChangelogEntry implements Comparable<ChangelogEntry> {
         ChangelogEntry that = (ChangelogEntry) o;
         return isUnreleased == that.isUnreleased
                 && wasYanked == that.wasYanked
-                && Objects.equals(version, that.version)
                 && Objects.equals(versionText, that.versionText)
                 && Objects.equals(date, that.date)
                 && Objects.equals(sections, that.sections)
