@@ -27,7 +27,7 @@ public class VersionInBracketsParseTest {
     @BeforeAll
     static public void setup() {
         parser = new ChangelogParser();
-        data = parser.parse(TestChangelogs.VERSIONS_IN_BRACKETS);
+        data = parser.parse(TestChangelogs.VERSIONS_IN_BRACKETS.readFile());
     }
 
     @Test

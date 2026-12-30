@@ -32,7 +32,7 @@ public class WeakSemVerParseTest {
     @BeforeAll
     static public void setup() {
         parser = new ChangelogParser();
-        data = parser.parse(TestChangelogs.WEAK_SEMVER);
+        data = parser.parse(TestChangelogs.WEAK_SEMVER.readFile());
     }
 
     @Test

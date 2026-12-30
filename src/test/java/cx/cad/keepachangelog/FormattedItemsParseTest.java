@@ -30,7 +30,7 @@ public class FormattedItemsParseTest {
     @BeforeAll
     static public void setup() {
         parser = new ChangelogParser();
-        data = parser.parse(TestChangelogs.FORMATTED_ITEMS);
+        data = parser.parse(TestChangelogs.FORMATTED_ITEMS.readFile());
     }
 
     @Test

@@ -37,7 +37,7 @@ public class CommonChangelogTest {
     @BeforeAll
     public void setup() {
         parser = new ChangelogParser();
-        data = parser.parse(TestChangelogs.COMMON);
+        data = parser.parse(TestChangelogs.COMMON.readFile());
     }
 
     @Test

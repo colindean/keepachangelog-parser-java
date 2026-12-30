@@ -15,30 +15,14 @@
  */
 package cx.cad.keepachangelog;
 
-import java.io.File;
-import java.util.Arrays;
-
-import static cx.cad.keepachangelog.internal.FileTools.listToPath;
-import static cx.cad.keepachangelog.internal.FileTools.readFile;
-
 public class TestChangelogs {
-    private static final String RESOURCES_DIRECTORY = listToPath(Arrays.asList("src", "test", "resources"));
-    public static final String BASIC = readTestFile("CHANGELOG-basic.md");
-    public static final String UNRELEASED = readTestFile("CHANGELOG-withUnreleased.md");
-    public static final String YANKED = readTestFile("CHANGELOG-withYanked.md");
-    public static final String VERSIONS_IN_BRACKETS = readTestFile("CHANGELOG-versionsInBrackets.md");
-    public static final String WEAK_SEMVER = readTestFile("CHANGELOG-weakSemVer.md");
-    public static final String COMMON = readTestFile("CHANGELOG-common.md");
-    public static final String SECTIONS_WITHOUT_LISTS = readTestFile("CHANGELOG-sectionsWithoutLists.md");
-    public static final String FORMATTED_ITEMS = readTestFile("CHANGELOG-formattedItems.md");
-    public static final String CUSTOM_SECTIONS = readTestFile("CHANGELOG-customSections.md");
-
-    private static String readTestFile(String testFileName) {
-        return readFile(getTestFile(testFileName));
-    }
-
-    public static File getTestFile(String testFileName) {
-        String filename = listToPath(Arrays.asList(RESOURCES_DIRECTORY, testFileName));
-        return new File(filename);
-    }
+    public static final TestChangelog BASIC = TestChangelog.fromResource("CHANGELOG-basic.md");
+    public static final TestChangelog UNRELEASED = TestChangelog.fromResource("CHANGELOG-withUnreleased.md");
+    public static final TestChangelog YANKED = TestChangelog.fromResource("CHANGELOG-withYanked.md");
+    public static final TestChangelog VERSIONS_IN_BRACKETS = TestChangelog.fromResource("CHANGELOG-versionsInBrackets.md");
+    public static final TestChangelog WEAK_SEMVER = TestChangelog.fromResource("CHANGELOG-weakSemVer.md");
+    public static final TestChangelog COMMON = TestChangelog.fromResource("CHANGELOG-common.md");
+    public static final TestChangelog SECTIONS_WITHOUT_LISTS = TestChangelog.fromResource("CHANGELOG-sectionsWithoutLists.md");
+    public static final TestChangelog FORMATTED_ITEMS = TestChangelog.fromResource("CHANGELOG-formattedItems.md");
+    public static final TestChangelog CUSTOM_SECTIONS = TestChangelog.fromResource("CHANGELOG-customSections.md");
 }

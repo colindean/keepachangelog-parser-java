@@ -34,7 +34,7 @@ public class YankedParseTest {
     @BeforeAll
     static public void setup() {
         parser = new ChangelogParser();
-        data = parser.parse(TestChangelogs.YANKED);
+        data = parser.parse(TestChangelogs.YANKED.readFile());
     }
 
     @Test

@@ -37,12 +37,12 @@ public class BasicParseTest {
     @BeforeAll
     static public void setup() {
         parser = new ChangelogParser();
-        data = parser.parse(TestChangelogs.BASIC);
+        data = parser.parse(TestChangelogs.BASIC.readFile());
     }
 
     @Test
     public void test_file_parser_same_as_string_parser() {
-        ChangelogData dataFromJavaFile = parser.parse(TestChangelogs.getTestFile("CHANGELOG-basic.md"));
+        ChangelogData dataFromJavaFile = parser.parse(TestChangelogs.BASIC.getFile());
         assertEquals(data, dataFromJavaFile);
     }
 
