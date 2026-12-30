@@ -31,6 +31,7 @@ public class TestChangelogs {
     public static final String COMMON = readTestFile("CHANGELOG-common.md");
     public static final String SECTIONS_WITHOUT_LISTS = readTestFile("CHANGELOG-sectionsWithoutLists.md");
     public static final String FORMATTED_ITEMS = readTestFile("CHANGELOG-formattedItems.md");
+    public static final String CUSTOM_SECTIONS = readTestFile("CHANGELOG-customSections.md");
 
     private static String readTestFile(String testFileName) {
         String filename = listToPath(Arrays.asList(RESOURCES_DIRECTORY, testFileName));
