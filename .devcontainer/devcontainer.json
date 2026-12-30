@@ -16,7 +16,9 @@
         "vscjava.vscode-java-dependency",
         "vscjava.vscode-gradle",
         "vscjava.vscode-java-pack",
-        "editorconfig.editorconfig"
+        "editorconfig.editorconfig",
+        "ryanluker.vscode-coverage-gutters",
+        "ms-vscode.live-server"
       ],
       "settings": {
         "editor.formatOnSave": true,

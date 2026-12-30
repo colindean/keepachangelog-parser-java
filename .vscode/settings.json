@@ -1,3 +1,10 @@
 {
-    "java.configuration.updateBuildConfiguration": "automatic"
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.project.outputPath": "build/classes/java",
+    "coverage-gutters.coverageBaseDir": "build/reports/jacoco/",
+    "coverage-gutters.coverageFileNames": [
+        "jacoco.xml"
+    ],
+    "coverage-gutters.coverageReportFileName": "build/reports/jacoco/html/index.html",
+    "coverage-gutters.watchOnActivate": true
 }

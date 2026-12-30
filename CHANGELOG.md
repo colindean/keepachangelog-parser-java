@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### Added
+
+- dev: Jacoco for test code coverage analysis
+
 ### Fixed
 
 - An entry with several sections outside the recommended names, such as "Dependencies" and "Documentation", no longer loses all but one of them. They follow the recommended sections in alphabetical order.

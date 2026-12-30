@@ -13,6 +13,7 @@ plugins {
   // id "com.github.hierynomus.license"  version "0.16.1"
   id 'org.jreleaser' version '1.27.0'
   id 'maven-publish'
+  id 'jacoco'
 }
 
 
@@ -75,6 +76,17 @@ test {
 		events "PASSED", "SKIPPED", "FAILED"
 	}
 	useJUnitPlatform()
+	finalizedBy jacocoTestReport
+}
+
+jacocoTestReport {
+    reports {
+        xml.required = true
+        xml.outputLocation = layout.buildDirectory.dir('reports/jacoco/jacoco.xml').get().asFile
+        html.required = true
+        html.outputLocation = layout.buildDirectory.dir('reports/jacoco/html').get().asFile
+    }
+    dependsOn test
 }
 
 javadoc {
