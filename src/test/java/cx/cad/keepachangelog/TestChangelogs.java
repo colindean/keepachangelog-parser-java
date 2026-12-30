@@ -34,7 +34,11 @@ public class TestChangelogs {
     public static final String CUSTOM_SECTIONS = readTestFile("CHANGELOG-customSections.md");
 
     private static String readTestFile(String testFileName) {
+        return readFile(getTestFile(testFileName));
+    }
+
+    public static File getTestFile(String testFileName) {
         String filename = listToPath(Arrays.asList(RESOURCES_DIRECTORY, testFileName));
-        return readFile(new File(filename));
+        return new File(filename);
     }
 }

@@ -16,6 +16,7 @@
 package cx.cad.keepachangelog;
 
 import java.util.Optional;
+import java.util.Objects;
 import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
@@ -78,5 +79,31 @@ public class ChangelogData {
      */
     public Optional<ChangelogEntry> getEntryForVersion(String version) {
         return getEntries().stream().filter(entry -> entry.getVersion().equals(version)).findFirst();
+    }
+
+    /**
+     * Test exact equality.
+     *
+     * @param o the other data
+     * @return true if exactly matching, false if not
+     *
+     */
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        ChangelogData that = (ChangelogData) o;
+        return Objects.equals(projectName, that.projectName)
+                && Objects.equals(description, that.description)
+                && Objects.equals(entries, that.entries);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(projectName, description, entries);
     }
 }

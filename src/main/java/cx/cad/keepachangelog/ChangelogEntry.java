@@ -21,6 +21,7 @@ import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Objects;
 import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
@@ -139,6 +140,37 @@ public class ChangelogEntry implements Comparable<ChangelogEntry> {
         return descendingOrder(version.compareTo(o.version));
     }
     private int descendingOrder(int i) { return -i; }
+
+    /**
+     * Test exact equality.
+     *
+     * Consumers needing ordering are expected to use compareTo().
+     *
+     * @param o the other entry
+     * @return true if exactly matching, false if not
+     *
+     */
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        ChangelogEntry that = (ChangelogEntry) o;
+        return isUnreleased == that.isUnreleased
+                && wasYanked == that.wasYanked
+                && Objects.equals(versionText, that.versionText)
+                && Objects.equals(date, that.date)
+                && Objects.equals(sections, that.sections)
+                && Objects.equals(description, that.description);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(version, versionText, date, sections, description, isUnreleased, wasYanked);
+    }
 
     public static class Builder {
         private Version version;

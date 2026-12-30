@@ -41,6 +41,12 @@ public class BasicParseTest {
     }
 
     @Test
+    public void test_file_parser_same_as_string_parser() {
+        ChangelogData dataFromJavaFile = parser.parse(TestChangelogs.getTestFile("CHANGELOG-basic.md"));
+        assertEquals(data, dataFromJavaFile);
+    }
+
+    @Test
     public void test_parser_gets_projectName() {
         assertEquals("project name", data.getProjectName());
     }
