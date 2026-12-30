@@ -82,6 +82,15 @@ public class ChangelogSection implements Comparable<ChangelogSection> {
         return byPosition != 0 ? byPosition : getName().compareTo(other.getName());
     }
 
+    /**
+     * Test exact equality.
+     *
+     * Consumers needing ordering are expected to use compareTo().
+     *
+     * @param o the other section
+     * @return true if exactly matching, false if not
+     *
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) {

@@ -141,6 +141,15 @@ public class ChangelogEntry implements Comparable<ChangelogEntry> {
     }
     private int descendingOrder(int i) { return -i; }
 
+    /**
+     * Test exact equality.
+     *
+     * Consumers needing ordering are expected to use compareTo().
+     *
+     * @param o the other entry
+     * @return true if exactly matching, false if not
+     *
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) {

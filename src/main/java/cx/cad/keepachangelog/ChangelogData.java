@@ -81,6 +81,13 @@ public class ChangelogData {
         return getEntries().stream().filter(entry -> entry.getVersion().equals(version)).findFirst();
     }
 
+    /**
+     * Test exact equality.
+     *
+     * @param o the other data
+     * @return true if exactly matching, false if not
+     *
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) {
