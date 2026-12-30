@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Added
 
+- ChangelogData, ChangelogSection, and ChangelogEntry now have equality testing and hash codes
 - dev: Jacoco for test code coverage analysis
 
 ### Fixed

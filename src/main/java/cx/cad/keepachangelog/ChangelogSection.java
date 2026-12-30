@@ -18,6 +18,7 @@ package cx.cad.keepachangelog;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * A {@link ChangelogEntry} contains at least one ChangelogSection describing
@@ -79,5 +80,22 @@ public class ChangelogSection implements Comparable<ChangelogSection> {
     public int compareTo(ChangelogSection other) {
         int byPosition = nameOrder().compareTo(other.nameOrder());
         return byPosition != 0 ? byPosition : getName().compareTo(other.getName());
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        ChangelogSection that = (ChangelogSection) o;
+        return Objects.equals(name, that.name) && Objects.equals(items, that.items);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, items);
     }
 }
