@@ -14,7 +14,7 @@ public class CustomSectionsParseTest {
 
     @BeforeAll
     static public void setup() {
-        ChangelogData data = new ChangelogParser().parse(TestChangelogs.CUSTOM_SECTIONS);
+        ChangelogData data = new ChangelogParser().parse(TestChangelogs.CUSTOM_SECTIONS.readFile());
         entry = data.getEntryForVersion("1.0.0").get();
     }
 

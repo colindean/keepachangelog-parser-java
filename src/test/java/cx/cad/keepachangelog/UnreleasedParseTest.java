@@ -31,7 +31,7 @@ public class UnreleasedParseTest {
     @BeforeAll
     static public void setup() {
         parser = new ChangelogParser();
-        data = parser.parse(TestChangelogs.UNRELEASED);
+        data = parser.parse(TestChangelogs.UNRELEASED.readFile());
     }
 
     @Test

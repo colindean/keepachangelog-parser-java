@@ -30,7 +30,7 @@ public class SectionsWithoutListsParseTest {
     @BeforeAll
     static public void setup() {
         parser = new ChangelogParser();
-        data = parser.parse(TestChangelogs.SECTIONS_WITHOUT_LISTS);
+        data = parser.parse(TestChangelogs.SECTIONS_WITHOUT_LISTS.readFile());
     }
 
     @Test
